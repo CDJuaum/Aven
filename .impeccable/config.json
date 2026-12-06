@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-06T17:49:01.345Z",
+        "reason": "user confirmed: brief asks for Geist/Geist Variable as the interface font (OFL, bundled)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "prototype/src/styles/pages.css"
+        ],
+        "createdAt": "2026-12-06T17:49:01.502Z",
+        "reason": "sample article page: standard editorial blockquote rule on a fictional website, not browser UI; agent judgement"
+      }
+    ]
+  }
+}

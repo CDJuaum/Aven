@@ -44,6 +44,7 @@ Use the **Prototype controls** bar to switch theme, tab layout, sidebar mode, di
 
 - [Brand guide](docs/brand-guide.md) · [Naming check](docs/naming-check.md)
 - [CEF feasibility](docs/cef-feasibility.md) · [Architecture](docs/architecture.md) · [Licensing](docs/licensing.md)
+- [Security update policy](docs/security-update-policy.md)
 - [Design spec and open questions](docs/design-spec.md) · [Next phase](docs/next-phase.md)
 - [Architecture decision records](docs/adr)
 

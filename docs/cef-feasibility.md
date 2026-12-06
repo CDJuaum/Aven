@@ -41,7 +41,8 @@ Time-box 1–2 weeks, throwaway code on a branch, no production architecture.
 3. Sandbox on: Windows and two Linux distributions (Ubuntu with default AppArmor user-namespace restrictions, Fedora).
 4. Measure baseline: cold start, idle CPU, RSS with 1/10/30 tabs against Chrome, Edge and Brave on the same machine (8 GB and 16 GB). Report with variance; do not publish as results until repeatable.
 5. Codec/DRM matrix: which of the target sites fail on a stock build.
-6. Write the go / no-go note, including the update-maintenance plan and a cost estimate.
+6. Measure CEF's lag behind Chromium security releases over several releases (see `docs/security-update-policy.md`).
+7. Write the go / no-go note, including the update-maintenance plan and a cost estimate.
 
 ## Sources used (secondary; verify)
 - [CEF branches and building](https://chromiumembedded.github.io/cef/branches_and_building), [CEF sandbox setup](https://chromiumembedded.github.io/cef/sandbox_setup), [CEF Chromium update notes](https://chromiumembedded.github.io/cef/chromium_update.html)
