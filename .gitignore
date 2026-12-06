@@ -21,3 +21,4 @@ third_party/cef/
 *.dll
 *.so
 *.exe
+.impeccable/
