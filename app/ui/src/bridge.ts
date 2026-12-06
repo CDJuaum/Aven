@@ -8,12 +8,14 @@ export interface TabView {
   canForward: boolean;
 }
 export interface BrowserState {
+  historyEnabled: boolean;
   active: number;
   tabs: TabView[];
 }
 
 export type Command =
-  | { cmd: 'hello' | 'back' | 'forward' | 'reload' | 'newTab' }
+  | { cmd: 'hello' | 'back' | 'forward' | 'reload' | 'newTab' | 'openHistory' | 'clearHistory' }
+  | { cmd: 'setHistory'; enabled: boolean }
   | { cmd: 'navigate'; input: string }
   | { cmd: 'closeTab' | 'activateTab'; tab: number };
 
@@ -46,5 +48,5 @@ export function parseState(raw: unknown): BrowserState | null {
     if (typeof x.id !== 'number' || typeof x.title !== 'string' || typeof x.url !== 'string') return null;
     tabs.push({ id: x.id, title: x.title, url: x.url, loading: x.loading === true, canBack: x.canBack === true, canForward: x.canForward === true });
   }
-  return { active: r.active, tabs };
+  return { historyEnabled: (raw as { historyEnabled?: unknown }).historyEnabled !== false, active: r.active, tabs };
 }

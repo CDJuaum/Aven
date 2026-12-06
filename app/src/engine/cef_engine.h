@@ -1,5 +1,6 @@
 // CEF adapter for aven::Engine. All CEF types stay inside this module.
 #pragma once
+#include <functional>
 #include <map>
 #include <string>
 
@@ -12,9 +13,13 @@ namespace aven {
 
 constexpr const char* kChromeOrigin = "aven://ui/";
 constexpr const char* kNewTabOrigin = "aven://newtab/";
+constexpr const char* kHistoryOrigin = "aven://history/";
 
-// Registers aven:// and serves the built UI from ui_dir, with a restrictive CSP.
-void RegisterUiScheme(const std::string& ui_dir);
+// Renders the <li> items for aven://history/ for a search query. Called off the UI thread.
+using HistoryProvider = std::function<std::string(const std::string& query)>;
+
+// Serves the built UI from ui_dir under aven://, with a restrictive CSP.
+void RegisterUiScheme(const std::string& ui_dir, HistoryProvider history);
 
 class CefEngine : public Engine,
                   public CefClient,

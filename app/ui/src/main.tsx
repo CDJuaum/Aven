@@ -4,7 +4,8 @@ import { parseState, send, type BrowserState } from './bridge';
 import './chrome.css';
 
 function App() {
-  const [state, setState] = useState<BrowserState>({ active: 0, tabs: [] });
+  const [state, setState] = useState<BrowserState>({ historyEnabled: true, active: 0, tabs: [] });
+  const [confirmClear, setConfirmClear] = useState(false); // two-step clear: no modal dialog needed
   const [draft, setDraft] = useState<string | null>(null); // null = show the active tab's URL
 
   useEffect(() => {
@@ -53,6 +54,30 @@ function App() {
           onFocus={(e) => e.target.select()}
           onBlur={() => setDraft(null)}
         />
+        <button type="button" className="icon" aria-label="History" title="History" onClick={() => send({ cmd: 'openHistory' })}>☰</button>
+        <button
+          type="button"
+          className="icon"
+          aria-label="Save history"
+          aria-pressed={state.historyEnabled}
+          title={state.historyEnabled ? 'History is on (click to pause)' : 'History is paused (click to resume)'}
+          onClick={() => send({ cmd: 'setHistory', enabled: !state.historyEnabled })}
+        >
+          {state.historyEnabled ? '●' : '○'}
+        </button>
+        <button
+          type="button"
+          className={'icon' + (confirmClear ? ' danger' : '')}
+          aria-label={confirmClear ? 'Confirm clear history' : 'Clear history'}
+          title={confirmClear ? 'Click again to clear all history' : 'Clear history'}
+          onBlur={() => setConfirmClear(false)}
+          onClick={() => {
+            if (confirmClear) send({ cmd: 'clearHistory' });
+            setConfirmClear(!confirmClear);
+          }}
+        >
+          {confirmClear ? '✓' : '⌫'}
+        </button>
       </form>
     </div>
   );

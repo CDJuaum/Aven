@@ -1,0 +1,13 @@
+@import '../../../prototype/src/styles/tokens.css';
+html, body { margin: 0; background: var(--page); color: var(--text); font: 14px Geist, system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 24px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0 0 16px; }
+input[type='search'] { width: 100%; box-sizing: border-box; height: 36px; border: 0; border-radius: 10px; background: var(--field); color: var(--text); padding: 0 12px; font: inherit; }
+input[type='search']:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul { list-style: none; margin: 16px 0 0; padding: 0; }
+li { display: grid; grid-template-columns: 9ch 1fr; gap: 0 12px; padding: 8px 0; border-bottom: 1px solid var(--sep); }
+li.empty { display: block; color: var(--text-2); }
+time { color: var(--text-3); grid-row: span 2; font-variant-numeric: tabular-nums; }
+a { color: var(--accent-text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a:hover { text-decoration: underline; }
+small { color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

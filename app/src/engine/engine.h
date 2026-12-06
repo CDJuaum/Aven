@@ -21,9 +21,10 @@ struct ViewState {
 
 // Already validated and allow-listed by the engine adapter; the core still range-checks values.
 struct Command {
-  enum class Type { Hello, Navigate, Back, Forward, Reload, NewTab, CloseTab, ActivateTab } type = Type::Hello;
+  enum class Type { Hello, Navigate, Back, Forward, Reload, NewTab, CloseTab, ActivateTab, OpenHistory, ClearHistory, SetHistoryEnabled } type = Type::Hello;
   std::string text;  // Navigate: omnibox input
   int tab = 0;       // CloseTab / ActivateTab
+  bool flag = false; // SetHistoryEnabled
 };
 
 class EngineObserver {

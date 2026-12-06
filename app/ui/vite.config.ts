@@ -5,6 +5,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { rollupOptions: { input: { index: 'index.html', newtab: 'newtab.html' } } },
+  build: { rollupOptions: { input: { index: 'index.html', newtab: 'newtab.html', history: 'history.html' } } },
   server: { fs: { allow: ['../..'] } },
 });

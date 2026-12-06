@@ -5,6 +5,7 @@
 #include <memory>
 #include <vector>
 
+#include "core/history_page.h"
 #include "core/url.h"
 #include "include/base/cef_callback.h"
 #include "include/cef_app.h"
@@ -55,6 +56,13 @@ class QueryHandler : public CefMessageRouterBrowserSide::Handler {
     else if (cmd == "forward") out->type = T::Forward;
     else if (cmd == "reload") out->type = T::Reload;
     else if (cmd == "newTab") out->type = T::NewTab;
+    else if (cmd == "openHistory") out->type = T::OpenHistory;
+    else if (cmd == "clearHistory") out->type = T::ClearHistory;
+    else if (cmd == "setHistory") {
+      if (!d->HasKey("enabled") || d->GetType("enabled") != VTYPE_BOOL) return false;
+      out->type = T::SetHistoryEnabled;
+      out->flag = d->GetBool("enabled");
+    }
     else if (cmd == "navigate") {
       if (!d->HasKey("input") || d->GetType("input") != VTYPE_STRING) return false;
       out->type = T::Navigate;
@@ -74,7 +82,7 @@ class QueryHandler : public CefMessageRouterBrowserSide::Handler {
 // Serves files from ui_dir for aven://ui/ and aven://newtab/.
 class UiSchemeFactory : public CefSchemeHandlerFactory {
  public:
-  explicit UiSchemeFactory(std::string dir) : dir_(std::move(dir)) {}
+  UiSchemeFactory(std::string dir, HistoryProvider history) : dir_(std::move(dir)), history_(std::move(history)) {}
 
   CefRefPtr<CefResourceHandler> Create(CefRefPtr<CefBrowser>, CefRefPtr<CefFrame>, const CefString&,
                                        CefRefPtr<CefRequest> request) override {
@@ -88,29 +96,53 @@ class UiSchemeFactory : public CefSchemeHandlerFactory {
     if (path == "/" || path.empty()) {
       if (host == "ui") path = "/index.html";
       else if (host == "newtab") path = "/newtab.html";
+      else if (host == "history") path = "/history.html";
       else return nullptr;
     }
     const size_t dot = path.rfind('.');
     if (dot == std::string::npos) return nullptr;
     CefRefPtr<CefStreamReader> stream = CefStreamReader::CreateForFile(dir_ + path);
     if (!stream) return nullptr;
+    const bool is_history = host == "history" && path == "/history.html";
+    if (is_history) {
+      // Fill the static template with server-rendered, escaped items; the page itself runs no script.
+      std::string html = ReadAll(stream);
+      const std::string q = QueryParam(CefString(&parts.query).ToString(), "q");
+      Replace(html, "<!--AVEN_QUERY-->", HtmlEscape(q));
+      Replace(html, "<!--AVEN_HISTORY-->", history_ ? history_(q) : std::string());
+      stream = CefStreamReader::CreateForData(html.data(), html.size());
+    }
     CefResponse::HeaderMap headers;
     headers.insert({"Content-Security-Policy",
-                    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-                    "img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"});
+                    std::string("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
+                                "img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action ") +
+                        (is_history ? "'self'" : "'none'")});
     return new CefStreamResourceHandler(200, "OK", CefGetMimeType(path.substr(dot + 1)), headers, stream);
   }
 
  private:
+  static std::string ReadAll(CefRefPtr<CefStreamReader> r) {
+    std::string out;
+    char buf[4096];
+    size_t n;
+    while ((n = r->Read(buf, 1, sizeof buf)) > 0) out.append(buf, n);
+    return out;
+  }
+  static void Replace(std::string& s, const std::string& from, const std::string& to) {
+    const size_t i = s.find(from);
+    if (i != std::string::npos) s.replace(i, from.size(), to);
+  }
   std::string dir_;
+  HistoryProvider history_;
   IMPLEMENT_REFCOUNTING(UiSchemeFactory);
 };
 
 }  // namespace
 
-void RegisterUiScheme(const std::string& ui_dir) {
-  CefRegisterSchemeHandlerFactory("aven", "ui", new UiSchemeFactory(ui_dir));
-  CefRegisterSchemeHandlerFactory("aven", "newtab", new UiSchemeFactory(ui_dir));
+void RegisterUiScheme(const std::string& ui_dir, HistoryProvider history) {
+  CefRegisterSchemeHandlerFactory("aven", "ui", new UiSchemeFactory(ui_dir, history));
+  CefRegisterSchemeHandlerFactory("aven", "newtab", new UiSchemeFactory(ui_dir, history));
+  CefRegisterSchemeHandlerFactory("aven", "history", new UiSchemeFactory(ui_dir, history));
 }
 
 CefEngine::CefEngine() {
@@ -222,7 +254,7 @@ bool CefEngine::OnBeforeBrowse(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame
   const bool chrome = RoleOf(browser->GetIdentifier()) == ViewRole::Chrome;
   // Chrome views stay on our own UI; content views may only load the web or the new-tab page.
   const bool allowed = url == "about:blank" || (chrome ? StartsWith(url, kChromeOrigin)
-                                                     : (IsWebUrl(url) || StartsWith(url, kNewTabOrigin)));
+                                                     : (IsWebUrl(url) || StartsWith(url, kNewTabOrigin) || StartsWith(url, kHistoryOrigin)));
   if (!allowed) return true;
   router_->OnBeforeBrowse(browser, frame);
   return false;

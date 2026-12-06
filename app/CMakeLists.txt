@@ -2,7 +2,7 @@
 # (see ../scripts/fetch-cef.ps1).
 cmake_minimum_required(VERSION 3.21)
 set(CMAKE_CONFIGURATION_TYPES Debug Release CACHE STRING "Supported configurations" FORCE)
-project(aven_browser CXX)
+project(aven_browser C CXX)
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 if(NOT AVEN_CEF_ROOT)
@@ -14,16 +14,25 @@ find_package(CEF REQUIRED)
 add_subdirectory(${CEF_LIBCEF_DLL_WRAPPER_PATH} libcef_dll_wrapper)
 
 # Engine-independent core: no CEF includes. Tested on its own.
-add_library(aven_core STATIC src/core/url.cc src/core/browser_core.cc)
+add_library(aven_core STATIC src/core/url.cc src/core/history_page.cc src/core/browser_core.cc)
 target_include_directories(aven_core PUBLIC src)
 target_compile_features(aven_core PUBLIC cxx_std_20)
 SET_COMMON_TARGET_PROPERTIES(aven_core)  # same CRT and flags as the CEF targets
 
+# SQLite amalgamation (public domain, unmodified) plus the Storage implementation.
+add_library(aven_storage STATIC src/storage/sqlite_storage.cc third_party/sqlite/sqlite3.c)
+target_include_directories(aven_storage PUBLIC src third_party/sqlite)
+target_compile_features(aven_storage PUBLIC cxx_std_20)
+target_compile_definitions(aven_storage PRIVATE SQLITE_THREADSAFE=1 SQLITE_OMIT_LOAD_EXTENSION SQLITE_DQS=0)
+SET_COMMON_TARGET_PROPERTIES(aven_storage)
+
 enable_testing()
-add_executable(url_test tests/url_test.cc)
-SET_EXECUTABLE_TARGET_PROPERTIES(url_test)
-target_link_libraries(url_test aven_core)
-add_test(NAME url_test COMMAND url_test)
+foreach(t url_test core_test storage_test)
+  add_executable(${t} tests/${t}.cc)
+  SET_EXECUTABLE_TARGET_PROPERTIES(${t})
+  target_link_libraries(${t} aven_core aven_storage)
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()
 
 if(NOT OS_WINDOWS)
   message(FATAL_ERROR "Only Windows is implemented so far.")
@@ -41,7 +50,7 @@ add_library(${AVEN_TARGET} SHARED
 SET_LIBRARY_TARGET_PROPERTIES(${AVEN_TARGET})
 target_include_directories(${AVEN_TARGET} PRIVATE src)
 add_dependencies(${AVEN_TARGET} libcef_dll_wrapper)
-target_link_libraries(${AVEN_TARGET} aven_core libcef_lib libcef_dll_wrapper ${CEF_STANDARD_LIBS})
+target_link_libraries(${AVEN_TARGET} aven_core aven_storage libcef_lib libcef_dll_wrapper ${CEF_STANDARD_LIBS})
 
 COPY_SINGLE_FILE(${AVEN_TARGET} ${CEF_BINARY_DIR}/bootstrap.exe ${CEF_TARGET_OUT_DIR}/${AVEN_TARGET}.exe)
 COPY_FILES("${AVEN_TARGET}" "${CEF_BINARY_FILES}" "${CEF_BINARY_DIR}" "${CEF_TARGET_OUT_DIR}")
