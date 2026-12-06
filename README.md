@@ -3,7 +3,7 @@
   <img src="brand/svg/aven-logo-on-dark.svg#gh-dark-mode-only" alt="Aven" width="320">
 </p>
 
-# Aven
+# Aven Browser
 
 A modern, lightweight desktop browser focused on performance, usability and a refined browsing experience.
 

@@ -1,5 +1,7 @@
 # Naming check: "Aven"
 
+**Decision (owner, 2026-12-06): keep Aven; the product is called "Aven Browser".** Alternatives screened and rejected: Orrin (sounds like Kagi's Orion browser, other Class 9 ORRIN mark), Tern (at least five existing browser projects, including a commercial one at ternbrowser.com). Kestrel was not checked. The risks below still apply; run a proper clearance search (USPTO TSDR, EUIPO, WIPO, UK) before the first public release, and use "Aven Browser" rather than bare "Aven" in public copy to reduce confusion with Aven the fintech.
+
 Scope: a quick desk search for obvious conflicts, done on 2026-12-06. **This is not a trademark clearance** and was limited to web search, GitHub search and third-party trademark mirrors. The name is unchanged.
 
 ## Findings
