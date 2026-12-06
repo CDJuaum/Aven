@@ -1,0 +1,5 @@
+@import '../../../prototype/src/styles/tokens.css';
+html, body { height: 100%; margin: 0; background: var(--page); color: var(--text); font-family: Geist, system-ui, sans-serif; }
+main { height: 100%; display: grid; place-content: center; text-align: center; gap: 4px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; }
+p { color: var(--text-2); margin: 0; }

@@ -15,7 +15,7 @@ Thumbs.db
 # native build artefacts (future)
 cmake-build-*/
 CMakeFiles/
-third_party/cef/
+third_party/
 *.obj
 *.o
 *.dll

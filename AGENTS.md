@@ -1,9 +1,9 @@
 # AGENTS.md — Aven development rules
 
-Aven is a desktop browser (Windows + Linux). The project is in the **design phase**: do not implement browser-engine or browsing functionality until the owner approves moving to production implementation.
+Aven is a desktop browser (Windows + Linux). Production implementation was approved by the owner on 2026-12-06 (see `docs/adr/0004-production-start.md`). The prototype in `prototype/` stays the design reference; the shipping app lives in `app/`.
 
 ## Scope gates
-- No engine, networking, JS runtime or CEF integration code without explicit approval (see `docs/cef-feasibility.md`; CEF is a gated decision).
+- CEF is approved as the engine. Keep it behind `app/src/engine/`; no networking stack or JS runtime of our own.
 - No cloud services, accounts, telemetry, AI features or background services in the MVP without approval.
 - Do not rename the project or change the brand direction without discussing it first.
 - Never claim functionality that does not exist (README, docs, UI copy, commit messages).

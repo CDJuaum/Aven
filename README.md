@@ -7,7 +7,7 @@
 
 A modern, lightweight desktop browser focused on performance, usability and a refined browsing experience.
 
-> **Status: pre-alpha, design phase.** There is no browser yet. This repository currently contains the brand identity, product and architecture assessment, and a **visual UI prototype** (React, no browser engine). Nothing here browses the web.
+> **Status: pre-alpha.** Production implementation started 2026-12-06. [`app/`](app/) is a Windows shell that opens tabs and navigates the web through CEF; it has no history, bookmarks, downloads, persistence or updater yet, and no Linux build. [`prototype/`](prototype/) remains the visual design reference (React, no engine).
 
 ## Direction
 
