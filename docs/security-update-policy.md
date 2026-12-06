@@ -4,7 +4,7 @@ Status: **proposal; nothing here is implemented.** Targets below are goals to be
 
 ## Principles
 1. Security updates outrank features. A release that cannot be kept current is not distributed.
-2. Track Chromium stable through CEF on every milestone (about every 4 weeks). Never skip a milestone.
+2. Track Chromium stable through CEF. Chrome now ships a milestone about every 2 weeks and CEF stable skips some of them (measured in `docs/spike-report.md`), so the rule is: take every CEF stable build, including point releases, as soon as it exists, and track the gap to Chrome.
 3. Automate everything except approval.
 4. Keep CEF usage thin and behind the engine interface so milestone upgrades stay cheap.
 5. Prefer stock CEF builds. A custom CEF build (for codecs) makes every update a from-source Chromium build and is a deliberate, costly exception.
@@ -24,7 +24,7 @@ Status: **proposal; nothing here is implemented.** Targets below are goals to be
 |---|---|
 | Chrome reports an exploit in the wild | Hotfix released within 48–72 hours |
 | Routine stable or security point release | Within 7 days |
-| New stable milestone | Within 14 days |
+| New CEF stable milestone | Within 7 days of CEF publishing it. Measured CEF lag behind Chrome on new milestones was 12–30 days, so users are exposed during that gap unless a fix also lands in the older branch (unverified). |
 
 Measure and publish actual lag per release once shipping. If targets are repeatedly missed, stop distributing until the gap is fixed.
 
@@ -40,6 +40,10 @@ Measure and publish actual lag per release once shipping. If targets are repeate
 
 ## Codecs and Widevine interaction
 Enabling H.264/AAC requires a custom CEF build and patent licensing, which conflicts with principle 5. Default plan: launch on stock CEF without H.264/AAC and Widevine, measure real site failures in the spike, then decide. Widevine requires Google's CDM binaries and licence terms (unverified requirements). Do not use third-party prebuilt CEF binaries of unknown provenance.
+
+## Measured (see `docs/spike-report.md`)
+- CEF point-release lag behind Chrome: median 1.7 days, maximum 24.3 days (89 releases).
+- New-milestone lag: 12–30 days, and some milestones have no CEF stable build at all.
 
 ## Unverified, check in the spike
 - Actual lag between a Chromium security release and the matching CEF stable build, over several releases.

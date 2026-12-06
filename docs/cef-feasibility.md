@@ -2,6 +2,8 @@
 
 Status: **desk assessment only. Nothing has been built or measured.** Items marked ⚠ are from memory or secondary sources and must be verified against CEF's own documentation or by a spike before they inform a decision.
 
+> Interim spike results (Windows) are in [spike-report.md](spike-report.md): update lag is larger than assumed, stock codecs are limited, and the chrome-above-page integration is not yet proven.
+
 ## Verdict
 
 CEF is a credible engine for Aven and the best fit for the stated constraints (Windows + Linux, real Chromium compatibility, C++ core, no Electron/Tauri). It is **not free**: Aven would become a Chromium downstream, and the long-term cost is keeping up with Chromium security releases and owning the browser UI. Recommend a time-boxed spike (see `docs/next-phase.md`) before any production commitment.
