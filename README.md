@@ -50,4 +50,4 @@ Use the **Prototype controls** bar to switch theme, tab layout, sidebar mode, di
 
 ## Licence
 
-**No licence has been granted yet**, so all rights are reserved for now. The recommendation is the Mozilla Public License 2.0 for Aven's own code, pending the owner's decision; see [docs/licensing.md](docs/licensing.md). The Aven name and logos would not be covered by a code licence (see [brand/README.md](brand/README.md)). Chromium and CEF, if adopted, remain under their own licences and are **not** relicensed by Aven; see [NOTICE.md](NOTICE.md).
+Aven's own code is licensed under the [Mozilla Public License 2.0](LICENSE). The Aven name and logos would not be covered by a code licence (see [brand/README.md](brand/README.md)). Chromium and CEF, if adopted, remain under their own licences and are **not** relicensed by Aven; see [NOTICE.md](NOTICE.md).

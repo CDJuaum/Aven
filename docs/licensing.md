@@ -6,12 +6,12 @@ Not legal advice; confirm with a lawyer before a public release that bundles Chr
 
 | Option | For | Against |
 |---|---|---|
-| **MPL-2.0** *(proposed)* | File-level copyleft: improvements to Aven's files stay open, but Aven can be combined with differently licensed code (including BSD-licensed CEF/Chromium) in a larger work. Includes a patent grant. Used by Firefox, so it is familiar for browsers. | Weaker "keep it open" guarantee than GPL; some contributors dislike file-level copyleft. |
+| **MPL-2.0** *(chosen 2026-12-06)* | File-level copyleft: improvements to Aven's files stay open, but Aven can be combined with differently licensed code (including BSD-licensed CEF/Chromium) in a larger work. Includes a patent grant. Used by Firefox, so it is familiar for browsers. | Weaker "keep it open" guarantee than GPL; some contributors dislike file-level copyleft. |
 | Apache-2.0 | Permissive, patent grant, simple, compatible with BSD. | Anyone can ship a closed fork without contributing back. |
 | BSD-3-Clause | Matches CEF/Chromium exactly. | No patent grant; same closed-fork openness as Apache. |
 | GPL-3.0 | Strongest copyleft. | Friction with some third-party components; discourages some embedders and distribution channels. |
 
-The choice is the owner's, and **no `LICENSE` file has been added**: a published licence is a grant that cannot be withdrawn for copies already made. Until one is added the repository is all-rights-reserved, so others may read it but not reuse or contribute under clear terms. Add the licence before accepting outside contributions; once they arrive, a change needs contributors' consent (consider a CLA or DCO policy). The MPL-2.0 text is available from `gh api licenses/mpl-2.0`.
+**Decision:** the owner chose MPL-2.0 on 2026-12-06 and `LICENSE` is in the repository root. Before accepting outside contributions, decide on a DCO or CLA, since later relicensing needs contributors' consent.
 
 ## Chromium and CEF are not relicensed
 

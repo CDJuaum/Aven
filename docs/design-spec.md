@@ -56,10 +56,25 @@ Real browsing, keyboard shortcuts, real downloads/bookmarks, tab drag between wi
 
 ## Open design questions
 1. Active-tab treatment: pill (as prototyped) vs. connected-to-toolbar tab.
+    - pill
 2. Should the horizontal layout's sidebar default to Off (prototype) or Collapsed?
+    - off 
 3. Should "pinned sites" (shortcuts) and "pinned tabs" be the same concept?
+    - They solve different problems:
+        - Pinned tabs: Existing browser tabs that stay attached to the tab strip and retain their browsing state.
+        - Pinned sites: Shortcuts to websites, accessible from the sidebar or bookmarks area.
+    Don't merge these into one feature.
 4. Distraction-free reveal: top-edge hover only, or also a keyboard shortcut and a floating pill?
+    - All three but configurable
+        - Top-edge hover: primary way to reveal browser controls.
+        - Keyboard shortcut: essential, especially for keyboard-oriented users.
+        - Floating pill: optional, subtle and preferably only shown when controls are hidden.
+    The floating pill shouldn't permanently obstruct webpage content.
 5. Omnibox: show host only (prototyped, with path dimmed) vs. full URL on hover.
+    - As prototyped, full url on interaction
 6. Bookmarks bar: omit by default (prototype) or optional toggle?
+    - optional, normally off
 7. Tab search: dropdown from the strip (prototyped) vs. command-palette style.
+    - Keep the prototyped dropdown. It's contextually appropriate and doesn't require opening an entirely different interface. A command palette can separately provide global search across tabs, history, bookmarks and commands. Don't make tab search dependent on the command palette.
 8. Accent colour user choice: keep a single violet or allow a few?
+    - Few options should be fine, default to violet
