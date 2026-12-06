@@ -14,3 +14,6 @@ Aven's own code is licensed under MPL-2.0 (see `LICENSE`). Third-party component
 ## Not included yet
 
 Chromium and the Chromium Embedded Framework (BSD-3-Clause, plus the many licences of Chromium's own dependencies) are **not** part of this repository. If adopted, they will remain under their own licences and a complete third-party notice (the equivalent of `chrome://credits`) will ship with every build. See `docs/licensing.md`.
+
+## SQLite
+`app/third_party/sqlite/` is the unmodified SQLite amalgamation, in the public domain. See `app/third_party/sqlite/README.md` for the version and checksum.

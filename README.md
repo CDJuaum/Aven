@@ -7,7 +7,7 @@
 
 A modern, lightweight desktop browser focused on performance, usability and a refined browsing experience.
 
-> **Status: pre-alpha.** Production implementation started 2026-12-06. [`app/`](app/) is a Windows shell that opens tabs and navigates the web through CEF; it has no history, bookmarks, downloads, persistence or updater yet, and no Linux build. [`prototype/`](prototype/) remains the visual design reference (React, no engine).
+> **Status: pre-alpha.** Production implementation started 2026-12-06. [`app/`](app/) is a Windows shell that opens tabs and navigates the web through CEF; it keeps a persistent profile, restores the last session and records history, but has no bookmarks, downloads, permissions UI or updater yet, and no Linux build. [`prototype/`](prototype/) remains the visual design reference (React, no engine).
 
 ## Direction
 
