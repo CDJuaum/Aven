@@ -1,0 +1,23 @@
+node_modules/
+dist/
+build/
+out/
+*.log
+.vite/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.claude/
+.idea/
+.vscode/
+# native build artefacts (future)
+cmake-build-*/
+CMakeFiles/
+third_party/cef/
+*.obj
+*.o
+*.dll
+*.so
+*.exe
