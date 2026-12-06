@@ -20,12 +20,13 @@ Consequences: the policy target "new milestone within 14 days" cannot be met wit
 ## Result 2 — Codecs and DRM (measured in a stock 158 build)
 H.264: no (also through MSE). AAC: no. HEVC: no. VP9: yes. AV1: yes. Opus: yes. MP3: yes. Widevine: unavailable (`NotSupportedError`). Sites that serve only H.264/AAC, or require Widevine, will not play.
 
-## Result 3 — Chrome UI integration: unresolved on CEF Views
-Goal: one window hosting a UI browser view (78 px) above the page view, plus a sidebar floating over the page.
-- Attempt A, vertical box layout with flex: the UI view received the entire window height and the page view zero height, even though the UI view's preferred, minimum and height-for-width sizes were all 78 px (confirmed by logging that the delegate was queried). Not explained.
-- Attempt B, overlay controllers with custom bounds: the bounds were reported correctly (UI 1084×78, page 1084×643) but nothing rendered.
-- Not attempted: native Win32 child-window hosting (`SetAsChild`) with our own layout, panels nested in a panel, or windowless rendering. The sidebar overlay and the console-message IPC were coded but never exercised, so neither the overlay nor typed IPC is demonstrated.
-- Verdict: **not proven and not disproven.** Views layout is more finicky than expected. The next attempt should use the known-working native child-window path on Windows and check the overlay case separately.
+## Result 3 — Chrome UI integration: works with native Win32 child windows (measured)
+Goal: one window hosting a UI browser (78 px) above the page browser, plus a sidebar floating over the page.
+- CEF Views, vertical box layout: the UI view took the whole window and the page view got zero height; overlay controllers reported correct bounds but rendered nothing. Both unexplained, abandoned.
+- **Native Win32 host window with three `CefBrowserHost::CreateBrowserSync` child browsers (`SetAsChild`, Alloy style) worked first time.** Logged rects: UI 1084x78, page 1084x643 directly below it. The sidebar (260x520) is a third child browser raised with `HWND_TOP`; it covered the page without resizing it. Window capture confirmed all three.
+- Typed IPC round trip worked: the UI page sent allow-listed JSON messages (`toggleSidebar`, `navigate` to an http/https URL, validated in C++), the page navigated to example.com, and the UI showed the acknowledgement. Transport was a throwaway console-message hack, not a design to keep.
+- Not tested: resize behaviour under drag, high DPI, IME, focus handling between the three browsers, z-order over native video/GPU surfaces, Linux. Child-window overlays are always rectangular and cannot blend with the page, which limits popups and shadows. Popups that extend past the UI strip need their own window or must be drawn inside the sidebar/page browser.
+- Verdict: **chrome-above-page is feasible on Windows with CEF.** Cost: one extra renderer per chrome surface.
 
 ## Result 4 — Sandbox
 Child processes (renderer, GPU, utility) were launched without a `--no-sandbox` flag in this build, so the sandbox appears enabled. Integrity level and effectiveness were not verified. The CEF docs state that from M138 the sandbox library is no longer distributed as a static library; the setup differs from older guidance.
@@ -42,5 +43,5 @@ The shells are not equivalent (the spike has no browser features), so this shows
 
 ## Go / no-go (interim)
 - **Engine: conditional go.** CEF builds quickly, Chromium compatibility is real, point-release lag is small.
-- **Blockers to resolve before a final go:** (1) the chrome-above-page integration; (2) the update-lag question above, which affects the security promise; (3) the media policy.
-- **Next:** Windows child-window integration test; install WSL or use a Linux machine for the Linux half; 8 GB measurements; 1/10/30-tab memory runs against Chrome, Edge and Brave; repeat runs for variance.
+- **Blockers to resolve before a final go:** (1) Linux integration of the same layout; (2) the update-lag question above, which affects the security promise; (3) the media policy.
+- **Next:** install WSL or use a Linux machine for the Linux half; 8 GB measurements; 1/10/30-tab memory runs against Chrome, Edge and Brave; repeat runs for variance.
