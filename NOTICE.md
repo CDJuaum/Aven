@@ -1,6 +1,6 @@
 # Third-party notices
 
-Aven's own code has no licence granted yet (MPL-2.0 is recommended; see `docs/licensing.md`). Third-party components below keep their own licences.
+Aven's own code is licensed under MPL-2.0 (see `LICENSE`). Third-party components below keep their own licences.
 
 ## Included today
 
